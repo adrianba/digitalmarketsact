@@ -8,7 +8,7 @@ port=$(docker port "$container" 80/tcp)
 base="http://$port"
 
 docker exec "$container" nginx -t
-curl -sS --retry 10 --retry-connrefused --retry-delay 1 -o /dev/null "$base/"
+curl -sS --retry 10 --retry-all-errors --retry-delay 1 --max-time 2 -o /dev/null "$base/"
 
 check() {
     host=$1
