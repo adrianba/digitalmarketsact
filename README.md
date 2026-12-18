@@ -142,7 +142,7 @@ The nginx configuration includes:
 - Gzip compression for HTML, CSS, JS, JSON, SVG
 - Cache headers (1 year for static assets, no-cache for HTML)
 - HSTS, Content-Security-Policy, and Permissions-Policy security headers
-- 301 redirects: `www.*` → non-www, `dma.bz` → `digitalmarketsact.com`
+- 301 redirects: `www.digitalmarketsact.com` and `dma.bz` → `https://digitalmarketsact.com`, other `www.*` → non-www
 
 ## Build Scripts
 

@@ -38,6 +38,11 @@ jobs:
             type=raw,value=latest
             type=sha,prefix=sha-,format=short
 
+      - name: Build and test nginx redirects
+        run: |
+          docker build -t digitalmarketsact:test .
+          sh scripts/test-nginx.sh digitalmarketsact:test
+
       - name: Build and push
         uses: docker/build-push-action@v6
         with:
